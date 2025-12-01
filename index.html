@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Luminous Grove Hotel & Restaurant</title>
+<link rel="preconnect" href="https://fonts.gstatic.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green1:#00ff7f;
+    --green2:#32cd32;
+    --bg:#f4f9f4;
+    --card:#ffffff;
+    --muted:#666;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family:'Poppins',system-ui,Segoe UI,Arial;
+    background:var(--bg);
+    color:#222;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* COVER */
+  .cover{
+    min-height:60vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:60px 20px;
+    background: linear-gradient(135deg, rgba(0,255,127,0.95) 0%, rgba(50,205,50,0.95) 100%);
+    color:#042;
+    position:relative;
+    overflow:hidden;
+  }
+  .cover::after{
+    content:'';
+    position:absolute; inset:0;
+    background: radial-gradient(circle at 10% 20%, rgba(255,255,255,0.12), transparent 10%),
+                radial-gradient(circle at 80% 80%, rgba(255,255,255,0.08), transparent 12%);
+    pointer-events:none;
+  }
+  .hero{
+    max-width:960px; margin:auto; z-index:2;
+  }
+  .logo{
+    display:inline-block;
+    background:rgba(255,255,255,0.12);
+    padding:10px 16px;
+    border-radius:12px;
+    font-weight:700;
+    letter-spacing:0.6px;
+    color:#012;
+    margin-bottom:18px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+  }
+  h1{
+    margin:12px 0 8px;
+    font-size:44px;
+    line-height:1.02;
+    color:#022;
+  }
+  p.lead{
+    margin:0 auto 18px;
+    max-width:760px;
+    font-size:18px;
+    color: #033;
+    opacity:0.95;
+  }
+
+  /* MAIN LAYOUT */
+  .container{
+    max-width:1100px;
+    margin: -60px auto 60px;
+    padding:30px;
+    display:grid;
+    grid-template-columns: 1fr 360px;
+    gap:24px;
+  }
+
+  .card{
+    background:var(--card);
+    border-radius:16px;
+    padding:18px;
+    box-shadow: 0 10px 30px rgba(10,20,10,0.06);
+  }
+
+  /* left column */
+  .section-title{
+    display:flex; align-items:center; gap:12px; margin-bottom:12px;
+  }
+  .section-title h2{ margin:0; color:var(--green2); font-size:20px;}
+  .rooms-grid{
+    display:grid;
+    grid-template-columns: repeat(auto-fill,minmax(140px,1fr));
+    gap:12px;
+  }
+  .room{
+    border-radius:12px;
+    padding:10px;
+    border:1px solid #eef6ee;
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+    background:linear-gradient(180deg, #ffffff, #fbfffb);
+  }
+  .room h4{ margin:0; font-size:16px;}
+  .status{
+    font-weight:700;
+    padding:6px 8px;
+    border-radius:10px;
+    display:inline-block;
+    font-size:13px;
+  }
+  .status.empty{ background:#e6ffee; color:#046000; border:1px solid #bff5bf;}
+  .status.occupied{ background:#ffecec; color:#7a0000; border:1px solid #ffcfcf;}
+
+  .room .actions{ margin-top:auto; display:flex; gap:8px; }
+  .btn{
+    display:inline-block;
+    padding:8px 12px;
+    border-radius:10px;
+    background:var(--green2);
+    color:white;
+    font-weight:600;
+    border:none;
+    cursor:pointer;
+    transition:transform .12s ease, box-shadow .12s;
+    text-decoration:none;
+    text-align:center;
+  }
+  .btn.ghost{ background:transparent; color:var(--green2); border:1px solid #dff5df; }
+  .btn.danger{ background:#e74c3c; }
+
+  /* right column (sidebar) */
+  .map-frame{
+    height:240px;
+    border-radius:12px;
+    overflow:hidden;
+    border:1px solid #e6f5e6;
+  }
+  .menu-list{ display:flex; flex-direction:column; gap:12px; margin-top:12px;}
+  .menu-item{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:10px; border-radius:10px; border:1px solid #f0f7f0;
+  }
+  .menu-item .meta{ display:flex; gap:12px; align-items:center;}
+  .price{ font-weight:700; color:var(--green2); }
+
+  .cart{
+    margin-top:14px;
+    border-top:1px dashed #eef7ee;
+    padding-top:12px;
+  }
+  .cart .cart-row{ display:flex; justify-content:space-between; padding:6px 0; font-size:14px;}
+  .muted{ color:var(--muted); font-size:13px; }
+
+  /* menu & packages area full width */
+  .full-width{
+    grid-column: 1 / -1;
+    margin-top:18px;
+  }
+
+  footer{
+    text-align:center; padding:26px 14px; color:#567; font-size:14px;
+  }
+
+  /* responsive */
+  @media (max-width:980px){
+    .container{ grid-template-columns: 1fr; margin-top:-40px; padding:18px;}
+    h1{ font-size:36px}
+  }
+
+  /* small helpers */
+  .small{ font-size:13px; color:var(--muted); }
+  .center{ text-align:center; }
+  .badge{ background:#fff; padding:6px 10px; border-radius:999px; box-shadow:0 6px 18px rgba(0,0,0,.06);}
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<section class="cover" aria-label="Cover">
+  <div class="hero">
+    <div class="logo">LUMINOUS GROVE</div>
+    <h1>Luminous Grove Hotel & 5★ Restaurant</h1>
+    <p class="lead">We live to serve. Experience fine dining, comfortable rooms, and intelligent service — book a room, order a meal, or get directions to our doorstep.</p>
+    <div class="small">Scroll down to view rooms, menu, and map. Your comfort is our highest priority.</div>
+  </div>
+</section>
+
+<!-- MAIN -->
+<main class="container" role="main">
+
+  <!-- LEFT: Rooms & Menu -->
+  <div class="card">
+
+    <!-- Rooms -->
+    <div class="section-title">
+      <h2>Rooms & Bookings</h2>
+      <div class="muted">Click a room to Book / Check-out / View details</div>
+    </div>
+
+    <div id="rooms" class="rooms-grid" aria-live="polite"></div>
+
+    <!-- Booking form modal -->
+    <div id="bookingModal" class="card" style="display:none; margin-top:16px;">
+      <h3 id="modalTitle">Book Room</h3>
+      <div style="display:flex; flex-direction:column; gap:10px; margin-top:10px;">
+        <label class="small">Guest name
+          <input id="guestName" type="text" placeholder="Full name" style="width:100%; padding:8px; border-radius:8px; border:1px solid #e8efe8;">
+        </label>
+        <label class="small">Phone
+          <input id="guestPhone" type="tel" placeholder="+2547..." style="width:100%; padding:8px; border-radius:8px; border:1px solid #e8efe8;">
+        </label>
+        <div style="display:flex; gap:8px; justify-content:flex-end;">
+          <button class="btn ghost" onclick="closeBooking()">Cancel</button>
+          <button class="btn" onclick="confirmBooking()">Confirm Booking</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Orders assigned to rooms -->
+    <div id="roomOrdersArea" style="margin-top:18px;"></div>
+  </div>
+
+  <!-- RIGHT: Map & Menu -->
+  <aside class="card">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <div>
+        <h3 style="margin:0; color:var(--green2)">Location</h3>
+        <div class="small">Find us & get directions</div>
+      </div>
+      <div class="badge small">Open: 8am - 11pm</div>
+    </div>
+
+    <!-- Map (Google Maps embed centered on example coords). Replace coords if needed -->
+    <div class="map-frame" style="margin-top:12px;">
+      <iframe
+        id="mapIframe"
+        width="100%" height="100%" frameborder="0" style="border:0"
+        src="https://www.google.com/maps?q=-1.292066,36.821945&z=15&output=embed"
+        allowfullscreen=""
+        loading="lazy"></iframe>
+    </div>
+
+    <div style="margin-top:12px; display:flex; gap:8px;">
+      <a id="directionsBtn" class="btn ghost" target="_blank" rel="noopener">Get Directions</a>
+      <a class="btn" href="#contact">Contact</a>
+    </div>
+
+    <!-- Menu -->
+    <div style="margin-top:18px;">
+      <h3 style="margin:0; color:var(--green2)">Menu</h3>
+      <div class="small">Tap items to add to cart</div>
+
+      <div id="menuList" class="menu-list"></div>
+
+      <div class="cart" id="cartArea">
+        <div style="display:flex; justify-content:space-between; align-items:center">
+          <strong>Cart</strong>
+          <span class="small muted">Assign order to a room when placing</span>
+        </div>
+        <div id="cartRows"></div>
+        <div style="margin-top:10px; display:flex; gap:8px; justify-content:space-between; align-items:center;">
+          <div class="small muted">Total:</div>
+          <div id="cartTotal" style="font-weight:700; color:var(--green2)">KSH 0</div>
+        </div>
+        <div style="margin-top:12px; display:flex; gap:8px;">
+          <select id="assignRoomSelect" style="flex:1; padding:8px; border-radius:8px; border:1px solid #eef7ee;">
+            <option value="">Select room to assign order</option>
+          </select>
+          <button class="btn" onclick="placeOrder()">Place Order</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Full width section: Packages & Contact -->
+  <div class="card full-width" id="contact">
+    <div style="display:flex; gap:18px; align-items:center; flex-wrap:wrap;">
+      <div style="flex:1; min-width:260px;">
+        <h2>About Luminous Grove</h2>
+        <p class="muted">A 5-star boutique hotel & fine-dining restaurant. We combine elegant comfort with intelligent service — automated reservations, friendly staff, and chef-curated menus.</p>
+        <p><strong>Phone:</strong> +254 759 933 073 &nbsp; | &nbsp; <strong>Email:</strong> hello@luminousgrove.example</p>
+      </div>
+
+      <div style="width:320px;">
+        <h3 style="margin-top:0;color:var(--green2)">Packages</h3>
+        <ul class="small muted">
+          <li>Room + Breakfast — KSH 3,500 / night</li>
+          <li>Business Stay — KSH 4,500 / night (includes workspace)</li>
+          <li>Romance Package — KSH 7,500 / night (dinner & dessert included)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  © <span id="year"></span> Luminous Grove — We live to serve.
+</footer>
+
+<script>
+/*
+  Simple single-file demo:
+  - Rooms are stored in localStorage as "lg_rooms"
+  - Orders stored as "lg_orders"
+  - Menu defined below
+  - Map coordinates set to Nairobi: -1.292066, 36.821945 (replace if needed)
+*/
+
+const LAT = -1.292066;
+const LNG = 36.821945;
+document.getElementById('directionsBtn').href = `https://www.google.com/maps/dir/?api=1&destination=${LAT},${LNG}`;
+
+// utilities
+const $ = (id)=>document.getElementById(id);
+const money = v => `KSH ${Number(v).toLocaleString()}`;
+
+// sample menu
+const MENU = [
+  { id: 'm1', name:'Grilled Nyama Choma Platter', price:950 },
+  { id: 'm2', name:'Herb-Crusted Salmon with Salsa Verde', price:1_200 },
+  { id: 'm3', name:'Luminous Caesar Salad (veg)', price:550 },
+  { id: 'm4', name:'Slow-braised Lamb Shank', price:1_350 },
+  { id: 'm5', name:'Chef’s Signature Dessert', price:450 },
+  { id: 'm6', name:'Espresso / Cappuccino', price:250 },
+];
+
+// initial rooms (10 rooms)
+function defaultRooms(){
+  const arr=[];
+  for(let i=1;i<=10;i++){
+    arr.push({ number:i, type: i<=3 ? 'Suite' : (i<=7 ? 'Deluxe' : 'Standard'), status:'empty', guest:null });
+  }
+  return arr;
+}
+
+// localStorage helpers
+function loadRooms(){
+  const raw = localStorage.getItem('lg_rooms');
+  return raw ? JSON.parse(raw) : defaultRooms();
+}
+function saveRooms(r){ localStorage.setItem('lg_rooms', JSON.stringify(r)); }
+function loadOrders(){ const raw = localStorage.getItem('lg_orders'); return raw?JSON.parse(raw):[]; }
+function saveOrders(o){ localStorage.setItem('lg_orders', JSON.stringify(o)); }
+
+// UI render
+let rooms = loadRooms();
+let orders = loadOrders();
+let cart = []; // {id, qty}
+
+function renderRooms(){
+  const container = $('rooms');
+  container.innerHTML = '';
+  rooms.forEach(room=>{
+    const div = document.createElement('div');
+    div.className = 'room';
+    div.innerHTML = `
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h4>Room ${room.number}</h4>
+        <div class="small">${room.type}</div>
+      </div>
+      <div class="small">${room.guest ? `Guest: ${escapeHtml(room.guest.name)}` : 'No guest'}</div>
+      <div>
+        <span class="status ${room.status==='empty' ? 'empty' : 'occupied'}">
+          ${room.status==='empty' ? 'Empty' : 'Occupied'}
+        </span>
+        ${room.status==='occupied' ? `<span class="small" style="margin-left:8px">by ${escapeHtml(room.guest?.name||'')}</span>` : ''}
+      </div>
+      <div class="actions">
+        ${room.status==='empty' ? `<button class="btn" onclick="openBooking(${room.number})">Book</button>` : `<button class="btn ghost" onclick="viewRoom(${room.number})">View</button>`}
+        ${room.status==='occupied' ? `<button class="btn danger" onclick="checkout(${room.number})">Check-out</button>` : `<button class="btn ghost" onclick="quickInfo(${room.number})">Info</button>`}
+      </div>
+    `;
+    container.appendChild(div);
+  });
+
+  populateAssignSelect();
+  renderRoomOrdersArea();
+}
+
+function renderMenu(){
+  const list = $('menuList');
+  list.innerHTML = '';
+  MENU.forEach(item=>{
+    const el = document.createElement('div');
+    el.className = 'menu-item';
+    el.innerHTML = `
+      <div class="meta">
+        <div><strong>${escapeHtml(item.name)}</strong><div class="small muted">Chef's special</div></div>
+      </div>
+      <div style="display:flex; gap:8px; align-items:center;">
+        <div class="price">${money(item.price)}</div>
+        <button class="btn ghost" onclick="addToCart('${item.id}')">Add</button>
+      </div>
+    `;
+    list.appendChild(el);
+  });
+}
+
+function renderCart(){
+  const rows = $('cartRows');
+  rows.innerHTML = '';
+  let total=0;
+  cart.forEach(ci=>{
+    const menuItem = MENU.find(m=>m.id===ci.id);
+    const lineTotal = menuItem.price * ci.qty;
+    total += lineTotal;
+    const row = document.createElement('div');
+    row.className = 'cart-row';
+    row.innerHTML = `
+      <div style="display:flex;gap:10px;align-items:center;">
+        <div style="width:10px;height:10px;background:#eee;border-radius:3px"></div>
+        <div>${escapeHtml(menuItem.name)} <span class="small muted">x${ci.qty}</span></div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <div class="small muted">${money(lineTotal)}</div>
+        <button class="btn ghost" onclick="changeQty('${ci.id}', -1)">-</button>
+        <button class="btn ghost" onclick="changeQty('${ci.id}', 1)">+</button>
+        <button class="btn ghost" onclick="removeFromCart('${ci.id}')">Remove</button>
+      </div>
+    `;
+    rows.appendChild(row);
+  });
+  $('cartTotal').textContent = money(total);
+}
+
+function populateAssignSelect(){
+  const sel = $('assignRoomSelect');
+  const prev = sel.value;
+  sel.innerHTML = `<option value="">Select room to assign order</option>`;
+  rooms.forEach(r=>{
+    if(r.status==='occupied'){
+      const guestName = r.guest ? `${r.guest.name}` : 'Guest';
+      const opt = document.createElement('option');
+      opt.value = r.number;
+      opt.textContent = `Room ${r.number} — ${guestName}`;
+      sel.appendChild(opt);
+    }
+  });
+  sel.value = prev;
+}
+
+// booking flow
+let bookingTargetRoom = null;
+function openBooking(roomNumber){
+  bookingTargetRoom = roomNumber;
+  $('bookingModal').style.display = 'block';
+  $('modalTitle').textContent = `Book Room ${roomNumber}`;
+  $('guestName').value = '';
+  $('guestPhone').value = '';
+  window.scrollTo({top:document.body.scrollHeight, behavior:'smooth'});
+}
+function closeBooking(){
+  $('bookingModal').style.display = 'none';
+  bookingTargetRoom = null;
+}
+function confirmBooking(){
+  const name = $('guestName').value.trim();
+  const phone = $('guestPhone').value.trim();
+  if(!name || !phone){ alert('Please enter guest name and phone.'); return; }
+  rooms = rooms.map(r=>{
+    if(r.number===bookingTargetRoom){
+      return {...r, status:'occupied', guest:{name, phone}, bookedAt: new Date().toISOString()};
+    }
+    return r;
+  });
+  saveRooms(rooms);
+  renderRooms();
+  closeBooking();
+  alert(`Room ${bookingTargetRoom} booked successfully for ${name}.`);
+}
+
+// quick helpers
+function quickInfo(rn){
+  const r = rooms.find(x=>x.number===rn);
+  alert(`Room ${rn}\nType: ${r.type}\nStatus: ${r.status}\n${r.guest ? 'Guest: '+r.guest.name : ''}`);
+}
+function viewRoom(rn){
+  const r = rooms.find(x=>x.number===rn);
+  let info = `Room ${rn} — ${r.type}\nStatus: ${r.status}\n`;
+  if(r.guest) info += `Guest: ${r.guest.name}\nPhone: ${r.guest.phone}\nBooked: ${new Date(r.bookedAt).toLocaleString()}`;
+  alert(info);
+}
+function checkout(rn){
+  if(!confirm(`Check out room ${rn}? This will mark it empty and clear guest.`)) return;
+  rooms = rooms.map(r=> r.number===rn ? {...r, status:'empty', guest:null, bookedAt:null} : r);
+  // optionally clear orders for that room
+  orders = orders.filter(o=>o.room !== rn);
+  saveRooms(rooms);
+  saveOrders(orders);
+  renderRooms();
+  alert(`Room ${rn} is now empty.`);
+}
+
+// orders & cart
+function addToCart(id){
+  const found = cart.find(c=>c.id===id);
+  if(found) found.qty++;
+  else cart.push({id, qty:1});
+  renderCart();
+}
+function changeQty(id, delta){
+  const idx = cart.findIndex(c=>c.id===id);
+  if(idx===-1) return;
+  cart[idx].qty += delta;
+  if(cart[idx].qty <= 0) cart.splice(idx,1);
+  renderCart();
+}
+function removeFromCart(id){
+  cart = cart.filter(c=>c.id!==id);
+  renderCart();
+}
+function placeOrder(){
+  const roomNumber = Number($('assignRoomSelect').value);
+  if(!roomNumber){ alert('Please select an occupied room to assign the order to.'); return; }
+  if(cart.length===0){ alert('Cart is empty. Add items from the menu.'); return; }
+  const order = {
+    id: 'o' + Date.now(),
+    room: roomNumber,
+    items: cart.map(ci=> ({...ci, name: MENU.find(m=>m.id===ci.id).name, price: MENU.find(m=>m.id===ci.id).price})),
+    total: cart.reduce((s,ci)=> s + MENU.find(m=>m.id===ci.id).price * ci.qty, 0),
+    createdAt: new Date().toISOString(),
+    status: 'placed'
+  };
+  orders.push(order);
+  saveOrders(orders);
+  cart = [];
+  renderCart();
+  renderRoomOrdersArea();
+  alert(`Order placed and assigned to Room ${roomNumber}. Total ${money(order.total)}.`);
+}
+
+// show orders tied to rooms
+function renderRoomOrdersArea(){
+  const area = $('roomOrdersArea');
+  area.innerHTML = '';
+  if(orders.length===0){ area.innerHTML = '<div class="small muted">No active orders.</div>'; return; }
+  orders.slice().reverse().forEach(o=>{
+    const card = document.createElement('div');
+    card.style = 'border:1px solid #f0fbf0; padding:10px; border-radius:10px; margin-top:8px;';
+    card.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <div><strong>Order ${o.id}</strong><div class="small muted">Room ${o.room} — ${new Date(o.createdAt).toLocaleString()}</div></div>
+        <div style="text-align:right;">
+          <div class="small muted">${o.items.length} items</div>
+          <div style="font-weight:700;color:var(--green2)">${money(o.total)}</div>
+        </div>
+      </div>
+      <div style="margin-top:8px;" class="small">${o.items.map(it=> `${escapeHtml(it.name)} x${it.qty}`).join(' • ')}</div>
+      <div style="display:flex;gap:8px;margin-top:8px;justify-content:flex-end">
+        <button class="btn ghost" onclick="markOrderServed('${o.id}')">Mark Served</button>
+        <button class="btn danger" onclick="cancelOrder('${o.id}')">Cancel</button>
+      </div>
+    `;
+    area.appendChild(card);
+  });
+}
+
+function markOrderServed(id){
+  const idx = orders.findIndex(o=>o.id===id);
+  if(idx===-1) return;
+  orders[idx].status = 'served';
+  saveOrders(orders);
+  alert('Order marked as served.');
+  renderRoomOrdersArea();
+}
+function cancelOrder(id){
+  if(!confirm('Cancel order?')) return;
+  orders = orders.filter(o=>o.id!==id);
+  saveOrders(orders);
+  renderRoomOrdersArea();
+}
+
+// escape helper for safety
+function escapeHtml(s){ if(!s) return ''; return String(s).replace(/[&<>"']/g, (m)=>({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' })[m]); }
+
+// init
+function init(){
+  document.getElementById('year').textContent = new Date().getFullYear();
+  renderMenu();
+  renderRooms();
+  renderCart();
+}
+
+// close booking if clicking outside small modal area (simple)
+window.addEventListener('click', (e)=>{
+  const modal = $('bookingModal');
+  if(modal && modal.style.display==='block'){
+    // if clicking outside the modal box, and not on inputs/btns, close
+    const rect = modal.getBoundingClientRect();
+    if(e.clientY < rect.top || e.clientY > rect.bottom || e.clientX < rect.left || e.clientX > rect.right){
+      // do nothing to avoid accidental closing; user can press Cancel
+    }
+  }
+});
+
+init();
+</script>
+</body>
+</html>
